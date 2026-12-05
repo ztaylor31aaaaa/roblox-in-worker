@@ -12,7 +12,7 @@ function navigate(page) {
   if (!pages.includes(page)) page = "home";
   document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === "page-" + page));
   document.querySelectorAll("[data-page]").forEach(a => a.classList.toggle("active", a.dataset.page === page));
-  $("#crumb").textContent = page === "game" ? "Experience" : page[0].toUpperCase() + page.slice(1);
+
   if (location.hash !== "#" + page) history.replaceState(null, "", "#" + page);
 }
 function esc(value="") { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
@@ -75,7 +75,10 @@ async function handleOAuthCallback() {
     });
     accessToken = token.access_token;
     const profile = await api("/api/oauth/userinfo", { headers: { authorization: "Bearer " + accessToken } });
-    $("#account-label").textContent = profile.preferred_username || profile.name || "Connected";
+    const displayName = profile.preferred_username || profile.name || "Connected";
+    $("#account-label").textContent = displayName;
+    $("#side-name").textContent = displayName;
+    ["#avatar", "#side-avatar", "#greeting-avatar"].forEach(sel => { $(sel).textContent = displayName.slice(0,1).toUpperCase(); });
     $("#avatar").textContent = (profile.preferred_username || profile.name || "R").slice(0,1).toUpperCase();
     $("#profile-panel").innerHTML = `<div class="avatar large">${esc((profile.preferred_username || profile.name || "R").slice(0,1).toUpperCase())}</div><div><h2>${esc(profile.name || profile.preferred_username || "Roblox user")}</h2><p>@${esc(profile.preferred_username || "Roblox account")} · Connected for this session</p><button class="secondary-button" id="signout">Disconnect</button></div>`;
     $("#signout").addEventListener("click", () => { accessToken = null; location.reload(); });
@@ -83,6 +86,22 @@ async function handleOAuthCallback() {
   } catch (error) { toast("Sign-in failed: " + error.message); }
 }
 
+function renderHomeGames(games) {
+  const target = $("#home-game-grid");
+  if (!target || !games.length) return;
+  target.innerHTML = games.slice(0,12).map(game => {
+    const id = game.universeId || game.id;
+    const image = game.thumbnailUrl || game.imageUrl || "";
+    return `<article class="home-game-card" data-home-game="${esc(id)}"><img src="${esc(image)}" alt="" loading="lazy"><h3>${esc(game.name || "Untitled experience")}</h3><p>${formatNumber(game.playerCount || game.playing)} playing</p></article>`;
+  }).join("");
+  target.querySelectorAll("[data-home-game]").forEach(card => card.addEventListener("click", () => openGame(card.dataset.homeGame)));
+}
+async function loadHomeGames() {
+  try {
+    const data = await api("/api/roblox/search?keyword=popular");
+    renderHomeGames(data.games || data.data || []);
+  } catch { $("#home-game-grid").innerHTML = '<p class="friends-empty">Could not load experiences right now.</p>'; }
+}
 function formatNumber(n) {
   n = Number(n || 0);
   return n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"K" : n.toLocaleString();
@@ -126,8 +145,11 @@ $("#search-shortcut").addEventListener("click", () => { navigate("discover"); $(
 $("#account-button").addEventListener("click", signIn);
 $("#hero-login").addEventListener("click", signIn);
 $("#profile-login").addEventListener("click", signIn);
+$("#friends-signin").addEventListener("click", signIn);
+$("#add-friend").addEventListener("click", signIn);
 $("#back-discover").addEventListener("click", () => navigate("discover"));
 window.addEventListener("hashchange", () => navigate(location.hash.slice(1)));
 navigate(location.hash.slice(1) || "home");
 checkConfig();
+loadHomeGames();
 handleOAuthCallback();
