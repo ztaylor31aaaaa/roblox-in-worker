@@ -143,7 +143,6 @@ document.querySelectorAll("[data-search]").forEach(b => b.addEventListener("clic
 $("#search-form").addEventListener("submit", e => { e.preventDefault(); const q = $("#search-input").value.trim(); if(q) searchGames(q); });
 $("#search-shortcut").addEventListener("click", () => { navigate("discover"); $("#search-input").focus(); });
 $("#account-button").addEventListener("click", signIn);
-$("#hero-login").addEventListener("click", signIn);
 $("#profile-login").addEventListener("click", signIn);
 $("#friends-signin").addEventListener("click", signIn);
 $("#add-friend").addEventListener("click", signIn);
