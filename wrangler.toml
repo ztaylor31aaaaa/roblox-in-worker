@@ -1,0 +1,11 @@
+name = "roblox-in-worker"
+main = "src/index.ts"
+compatibility_date = "2026-12-05"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+ROBLOX_OAUTH_CLIENT_ID = ""
