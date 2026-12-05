@@ -1,99 +1,32 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101116">
-  <title>Roblox in Worker</title>
-  <link rel="stylesheet" href="/styles.css">
-</head>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191919"><title>Roblox in Worker</title><link rel="stylesheet" href="/styles.css"></head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#home"><span class="brand-mark">R</span><span>roblox<span class="muted">.worker</span></span></a>
-      <div class="side-label">WORKSPACE</div>
-      <nav>
-        <a class="nav-link active" href="#home" data-page="home"><span>⌂</span> Home</a>
-        <a class="nav-link" href="#discover" data-page="discover"><span>◈</span> Discover</a>
-        <a class="nav-link" href="#continue" data-page="continue"><span>◷</span> Continue</a>
-        <a class="nav-link" href="#profile" data-page="profile"><span>◎</span> Profile</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <div class="connection"><i></i><span>Worker online</span></div>
-        <a class="nav-link" href="#settings" data-page="settings"><span>⚙</span> Settings</a>
-        <div class="sidebar-version">EARLY ACCESS · 0.1.0</div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <div class="breadcrumb"><span>Roblox in Worker</span><b>/</b><strong id="crumb">Home</strong></div>
-        <div class="top-actions">
-          <button class="icon-button" id="search-shortcut" aria-label="Search">⌕</button>
-          <button class="account-button" id="account-button"><span class="avatar" id="avatar">?</span><span id="account-label">Sign in</span></button>
-        </div>
-      </header>
-
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="hero-copy">
-            <div class="eyebrow"><span class="pulse"></span> BROWSER-BASED ROBLOX CLIENT</div>
-            <h1>Your Roblox.<br><span>One browser tab.</span></h1>
-            <p>Discover experiences, check game details and build your own browser-based Roblox launcher.</p>
-            <div class="hero-actions">
-              <a class="primary-button" href="#discover">Explore experiences <span>↗</span></a>
-              <button class="secondary-button" id="hero-login">Connect Roblox account</button>
-            </div>
-          </div>
-          <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-cube">R</div><div class="art-caption">WEB CLIENT / 001</div></div>
-        </div>
-        <div class="section-heading"><div><div class="eyebrow">START HERE</div><h2>Explore Roblox</h2></div><a href="#discover" class="text-link">Browse all <span>→</span></a></div>
-        <div class="quick-grid">
-          <a class="quick-card" href="#discover"><span class="quick-icon">⌕</span><div><h3>Find experiences</h3><p>Search public Roblox experiences.</p></div><span class="card-arrow">↗</span></a>
-          <a class="quick-card" href="#profile"><span class="quick-icon">◎</span><div><h3>Your account</h3><p>Connect and view your Roblox profile.</p></div><span class="card-arrow">↗</span></a>
-          <a class="quick-card" href="#settings"><span class="quick-icon">⌘</span><div><h3>Client settings</h3><p>Network and browser configuration.</p></div><span class="card-arrow">↗</span></a>
-        </div>
-        <div class="section-heading compact"><div><div class="eyebrow">ROBLOX DISCOVERY</div><h2>Popular searches</h2></div></div>
-        <div class="chips"><button data-search="obby">Obby</button><button data-search="roleplay">Roleplay</button><button data-search="simulator">Simulator</button><button data-search="horror">Horror</button><button data-search="tycoon">Tycoon</button></div>
-      </section>
-
-      <section class="page" id="page-discover">
-        <div class="page-title"><div class="eyebrow">DISCOVERY</div><h1>Find your next game.</h1><p>Search public Roblox experiences using Roblox's games catalogue.</p></div>
-        <form class="search-form" id="search-form"><span>⌕</span><input id="search-input" placeholder="Search experiences..." maxlength="80"><button class="primary-button">Search</button></form>
-        <div class="results-heading" id="results-heading">Try searching for something</div>
-        <div class="game-grid" id="game-grid"></div>
-      </section>
-
-      <section class="page" id="page-continue">
-        <div class="page-title"><div class="eyebrow">RECENTLY VIEWED</div><h1>Pick up where you left off.</h1><p>Experiences you open here will appear in this list on this device.</p></div>
-        <div class="empty-state"><div class="empty-icon">◷</div><h3>Nothing here yet</h3><p>Search for an experience and open its details to get started.</p><a class="primary-button" href="#discover">Discover games</a></div>
-      </section>
-
-      <section class="page" id="page-profile">
-        <div class="page-title"><div class="eyebrow">ACCOUNT</div><h1>Your Roblox profile.</h1><p>Sign in through Roblox's authorization page. This site never asks for your Roblox password or security cookie.</p></div>
-        <div class="profile-panel" id="profile-panel"><div class="avatar large">?</div><div><h2>Not connected</h2><p>Connect your Roblox account to show your basic profile.</p><button class="primary-button" id="profile-login">Sign in with Roblox</button></div></div>
-      </section>
-
-      <section class="page" id="page-settings">
-        <div class="page-title"><div class="eyebrow">PREFERENCES</div><h1>Settings.</h1><p>Configuration for the browser client.</p></div>
-        <div class="settings-list">
-          <div class="setting-row"><div><h3>Network transport</h3><p>Candidate WebSocket services. Compatibility will be tested before use.</p></div><span class="setting-value">Not connected</span></div>
-          <div class="setting-row"><div><h3>Scramjet</h3><p>Browser proxy integration is planned for the next development stage.</p></div><span class="setting-value pending">Not configured</span></div>
-          <div class="setting-row"><div><h3>Game runtime</h3><p>The actual 3D player is a separate milestone and is not available yet.</p></div><span class="setting-value pending">In development</span></div>
-          <div class="setting-row"><div><h3>Roblox OAuth</h3><p id="oauth-status">Checking configuration…</p></div><span class="setting-value" id="oauth-badge">Checking</span></div>
-        </div>
-        <div class="notice"><strong>About access</strong><p>This launcher is for publicly accessible experiences. Private experiences and other restricted content still require the correct Roblox permissions.</p></div>
-      </section>
-
-      <section class="page" id="page-game">
-        <button class="back-link" id="back-discover">← Back to discover</button>
-        <div id="game-detail"></div>
-      </section>
-
-      <footer><span>ROBLOX IN WORKER</span><span>Independent community project · Not affiliated with Roblox</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast"></div>
-  <script type="module" src="/app.js"></script>
-</body>
-</html>
+<header class="global-header">
+<a class="roblox-brand" href="#home"><span class="roblox-mark"></span>ROBLOX <small>IN WORKER</small></a>
+<nav class="top-links"><a href="#discover" data-page="discover">Charts</a><a href="#discover" data-page="discover">Marketplace</a><a href="#settings" data-page="settings">Create</a><a href="#profile" data-page="profile">Robux</a></nav>
+<form class="header-search" id="search-form"><span>⌕</span><input id="search-input" placeholder="Search" maxlength="80"><button aria-label="Search">⌕</button></form>
+<div class="header-account"><button class="account-button" id="account-button"><span class="avatar" id="avatar">?</span><span id="account-label">Sign in</span></button><button class="header-icon" id="search-shortcut">⌕</button><a class="header-icon" href="#settings" data-page="settings">⚙</a></div>
+</header>
+<aside class="sidebar">
+<div class="sidebar-user"><span class="avatar large" id="side-avatar">?</span><div><strong id="side-name">Guest</strong><small>Connect your Roblox account</small></div></div>
+<nav><a class="nav-link active" href="#home" data-page="home"><span>⌂</span>Home</a><a class="nav-link" href="#profile" data-page="profile"><span>♙</span>Profile</a><a class="nav-link" href="#discover" data-page="discover"><span>▱</span>Discover</a><a class="nav-link" href="#continue" data-page="continue"><span>▣</span>Continue</a><a class="nav-link" href="#settings" data-page="settings"><span>⚙</span>Settings</a></nav>
+<div class="sidebar-note"><i></i>Worker online</div><div class="sidebar-version">ROBLOX IN WORKER · 0.1.0</div>
+</aside>
+<main class="main-content">
+<section class="page active" id="page-home">
+<div class="home-greeting"><span class="avatar greeting-avatar" id="greeting-avatar">?</span><h1 id="greeting-title">Welcome, player</h1></div>
+<section class="friends-section"><div class="section-title"><h2>Friends</h2><button class="plain-link" id="friends-signin">Connect account →</button></div><div class="friends-strip"><button class="friend-item" id="add-friend"><span class="friend-avatar">+</span><span>Add Friends</span></button><p class="friends-empty">Sign in with Roblox to load your friends list.</p></div></section>
+<section class="games-section"><div class="section-title"><h2>Recommended For You</h2><a class="plain-link" href="#discover" data-page="discover">See All →</a></div><div class="home-game-grid" id="home-game-grid"><div class="game-placeholder"></div><div class="game-placeholder"></div><div class="game-placeholder"></div><div class="game-placeholder"></div><div class="game-placeholder"></div><div class="game-placeholder"></div></div></section>
+<section class="games-section"><div class="section-title"><h2>Continue</h2><a class="plain-link" href="#continue" data-page="continue">See All →</a></div><div class="continue-strip">Recently viewed experiences will appear here.</div></section>
+</section>
+<section class="page" id="page-discover"><div class="page-heading"><h1>Discover</h1><p>Find public Roblox experiences.</p></div><div class="results-heading" id="results-heading">Search for an experience above.</div><div class="game-grid" id="game-grid"></div></section>
+<section class="page" id="page-continue"><div class="page-heading"><h1>Continue</h1><p>Pick up where you left off.</p></div><div class="empty-state"><h3>No recently viewed experiences</h3><p>Explore Roblox and open an experience to get started.</p><a class="plain-button" href="#discover" data-page="discover">Discover experiences</a></div></section>
+<section class="page" id="page-profile"><div class="page-heading"><h1>Profile</h1><p>Your Roblox account information.</p></div><div class="profile-panel" id="profile-panel"><div class="avatar large">?</div><div><h2>Not connected</h2><p>Sign in through Roblox to view your basic profile.</p><button class="plain-button" id="profile-login">Sign in with Roblox</button></div></div></section>
+<section class="page" id="page-settings"><div class="page-heading"><h1>Settings</h1><p>Browser client configuration.</p></div><div class="settings-list">
+<div class="setting-row"><div><h3>Network transport</h3><p>Candidate WebSocket services. Compatibility will be tested before use.</p></div><span class="setting-value">Not connected</span></div>
+<div class="setting-row"><div><h3>Scramjet</h3><p>Browser proxy integration is planned for the next development stage.</p></div><span class="setting-value">Not configured</span></div>
+<div class="setting-row"><div><h3>Game runtime</h3><p>The actual 3D player is a separate milestone and is not available yet.</p></div><span class="setting-value">In development</span></div>
+<div class="setting-row"><div><h3>Roblox OAuth</h3><p id="oauth-status">Checking configuration…</p></div><span class="setting-value" id="oauth-badge">Checking</span></div></div><p class="settings-disclaimer">This launcher is for publicly accessible experiences. Private experiences and restricted content still require the correct Roblox permissions.</p></section>
+<section class="page" id="page-game"><button class="back-link" id="back-discover">← Back to Discover</button><div id="game-detail"></div></section>
+<footer>ROBLOX IN WORKER IS AN INDEPENDENT COMMUNITY PROJECT AND IS NOT AFFILIATED WITH ROBLOX.</footer>
+</main><div class="toast" id="toast"></div><script type="module" src="/app.js"></script></body></html>
